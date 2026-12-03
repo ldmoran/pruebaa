@@ -1,0 +1,6 @@
+services:
+  - type: web
+    name: simulador-examen
+    runtime: static
+    buildCommand: echo "sitio estatico"
+    staticPublishPath: .
