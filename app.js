@@ -70,8 +70,9 @@ function home() {
 
     <div class="card">
       <h2>Examen simulacro</h2>
-      <p class="muted">Preguntas al azar de todo el banco, con las opciones mezcladas. No muestra si acertaste hasta el final.</p>
-      <div class="row"><label>Preguntas: <input id="nExam" type="number" min="1" max="${BANK.qs.length}" value="70"></label></div>
+      <p class="muted">Preguntas al azar de todo el banco, con las opciones mezcladas. Con la casilla activada, al responder te dice al instante si acertaste (y ya no puedes cambiar esa respuesta).</p>
+      <div class="row"><label>Preguntas: <input id="nExam" type="number" min="1" max="${BANK.qs.length}" value="70"></label>
+        <label><input type="checkbox" id="studyExam" checked> Ver la respuesta al instante</label></div>
       <button class="primary block" id="bExam" style="margin-top:10px">Empezar examen</button>
     </div>
 
@@ -103,7 +104,7 @@ function home() {
         <button class="danger" id="clr" style="margin-top:12px">Borrar historial</button>` : ''}
     </div>`;
   const $ = id => document.getElementById(id);
-  $('bExam').onclick = () => newSession({ mode: 'examen', n: +$('nExam').value || 70, study: false });
+  $('bExam').onclick = () => newSession({ mode: 'examen', n: +$('nExam').value || 70, study: $('studyExam').checked });
   $('bTema').onclick = () => {
     const topics = [...document.querySelectorAll('.tc:checked')].map(c => BANK.topics[+c.value].name);
     if (!topics.length) return alert('Elige al menos un tema.');
@@ -125,7 +126,7 @@ function quiz() {
     else if (orig === picked) cls = 'sel';
     return `<button class="opt ${cls}" data-o="${orig}" ${locked ? 'disabled' : ''}><span class="l">${'ABCD'[pos]}.</span><span>${esc(q.opts[orig])}</span></button>`;
   }).join('');
-  const fb = locked ? `<p class="fb" style="color:var(--${picked === q.ans ? 'ok' : 'bad'})">${picked === q.ans ? '¡Correcto!' : 'Incorrecto. La respuesta correcta está en verde.'}</p>` : '';
+  const fb = locked ? `<p class="fb" style="color:var(--${picked === q.ans ? 'ok' : 'bad'})">${picked === q.ans ? '✅ ¡Correcto!' : '❌ Incorrecto. La correcta es la ' + 'ABCD'[perm.indexOf(q.ans)] + ' (en verde).'}</p>` : '';
   $app.innerHTML = `
     <div class="topbar">
       <div class="row between"><b>Pregunta ${S.idx + 1} de ${total}</b><span>⏱ <b id="clock">${fmtClock(S.acc)}</b></span></div>
