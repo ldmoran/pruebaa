@@ -936,7 +936,7 @@ ANSWER: C
 
 De acuerdo con el estándar ISO 9241-11 se define a la usabilidad como:
 A. La medida en que un producto puede ser usado por usuarios específicos para alcanzar metas especificadas, con efectividad, eficiencia y satisfacción en un determinado contexto de uso.
-B. La medida en que un prototipo puede ser usado por usuarios específicos para alcanzar metas especificadas, con eficiencia y satisfacción en un determinado contexto de uso.
+B. La medida en que un prototipo puede ser usado por usuarios específicos para alcanzar metas especificadas, con efectividad, eficiencia y satisfacción en un determinado contexto de uso.
 C. La medida en que un producto puede ser usado por usuarios específicos para alcanzar metas especificadas, con efectividad y satisfacción en un determinado contexto de uso
 D. La medida en que un prototipo puede ser usado por usuarios específicos para alcanzar metas especificadas, con eficiencia y satisfacción en un determinado contexto de uso
 ANSWER: A
